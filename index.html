@@ -3,419 +3,1236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>유한회사 경보통신 | 정보통신공사업</title>
+  <title>유한회사 경보통신 | 정보통신공사업 · OSP 선로 전문</title>
+  <meta name="description" content="유한회사 경보통신은 정읍·고창을 비롯한 전북권 현장에서 광케이블·선로 구축(OSP), 관로·맨홀 유지보수, 철저한 안전·윤리·환경경영을 실천하는 정보통신공사업 전문기업입니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="유한회사 경보통신 | 정보통신공사업" />
+  <meta property="og:description" content="안전과 품질로 연결하는 신뢰의 통신 인프라 파트너 — 전북권 정읍·고창 거점 OSP 선로 전문" />
+  <meta name="theme-color" content="#07182d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2545'/%3E%3Cpath d='M18 44L28 20L36 36L46 18' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='18' cy='44' r='4' fill='%23fff'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --primary: #0f3d75;
-      --primary-dark: #0a2a52;
-      --accent: #1d70d1;
-      --bg: #f5f7fa;
-      --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --navy-950: #061326;
+      --navy-900: #0b223f;
+      --navy-800: #11345e;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --sky-400: #38bdf8;
+      --emerald-700: #0f7653;
+      --emerald-600: #158f65;
+      --emerald-50: #ecfdf5;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 2px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 20px 50px rgba(6, 19, 38, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* 상단 네비게이션 */
+    /* 상단 스크롤 진행 바 */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-500), var(--sky-400));
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
+    /* 헤더 */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 150;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+    header.scrolled {
       background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
     }
     .nav-wrap {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
     }
     .brand {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
-      letter-spacing: -0.02em;
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.03em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy-900), var(--blue-600));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      display: block;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
     }
     nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
+      align-items: center;
+      gap: 24px;
     }
     nav a {
       text-decoration: none;
-      color: var(--text);
-      font-size: 0.95rem;
+      color: var(--slate-700);
+      font-size: 0.94rem;
       font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: color 0.18s ease;
+      position: relative;
+      padding: 4px 0;
     }
-    nav a:hover { color: var(--accent); }
+    nav a:hover { color: var(--blue-600); }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--blue-600);
+      transition: width 0.2s ease;
+    }
+    nav a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--navy-900);
+      color: var(--white) !important;
+      padding: 9px 16px !important;
+      border-radius: 10px;
+      font-size: 0.88rem !important;
+      transition: background 0.2s ease, transform 0.2s ease !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--blue-600);
+      transform: translateY(-1px);
+    }
 
-    /* 히어로 섹션 */
+    /* 모바일 메뉴 버튼 */
+    .menu-toggle {
+      display: none;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-900);
+    }
+
+    /* 히어로 */
     .hero {
-      background: linear-gradient(135deg, #0f3d75 0%, #1d5ca8 100%);
-      color: #fff;
-      padding: 84px 20px;
-      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 15%, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 15% 85%, rgba(37, 99, 235, 0.28), transparent 60%),
+        linear-gradient(145deg, #061326 0%, #0b223f 55%, #0f3159 100%);
+      color: var(--white);
+      padding: 84px 24px 96px;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+      pointer-events: none;
     }
     .hero-inner {
-      max-width: 820px;
+      position: relative;
+      max-width: 1180px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 44px;
+      align-items: center;
     }
     .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 18px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sky-400);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
     }
     .hero h1 {
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
-      line-height: 1.3;
-      margin-bottom: 16px;
-      letter-spacing: -0.02em;
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+      word-break: keep-all;
     }
-    .hero p {
-      font-size: 1.05rem;
-      opacity: 0.92;
-      margin-bottom: 28px;
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, #60a5fa, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-desc {
+      font-size: 1.06rem;
+      color: rgba(226, 232, 240, 0.9);
+      line-height: 1.72;
+      max-width: 560px;
+      margin-bottom: 32px;
+      word-break: keep-all;
     }
     .btn-group {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
       gap: 12px;
     }
     .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.95rem;
-      transition: 0.2s;
+      letter-spacing: -0.01em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      border: none;
     }
-    .btn-light {
-      background: #fff;
-      color: var(--primary);
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.28);
     }
-    .btn-light:hover { background: #eef4fb; }
-    .btn-outline {
-      border: 1.5px solid rgba(255, 255, 255, 0.8);
-      color: #fff;
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(14, 165, 233, 0.36);
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
-
-    /* 공통 섹션 */
-    section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 68px 20px;
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
     }
-    .section-title {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    .section-title h2 {
-      font-size: 1.7rem;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-    .section-title p {
-      color: var(--muted);
-      font-size: 0.98rem;
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
     }
 
-    /* 카드 그리드 */
-    .grid-2 {
+    /* 히어로 우측 벤토 카드 */
+    .hero-bento {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+    .bento-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.42);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .bento-card.wide {
+      grid-column: span 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .bento-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .bento-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+    .bento-desc {
+      font-size: 0.85rem;
+      color: rgba(226, 232, 240, 0.82);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .bento-icon {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      padding: 26px 24px;
-      box-shadow: 0 2px 10px rgba(15, 61, 117, 0.04);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: grid;
+      place-items: center;
+      color: #7dd3fc;
+      flex-shrink: 0;
     }
-    .card h3 {
-      font-size: 1.15rem;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-    .card p, .card li {
-      color: #374151;
-      font-size: 0.95rem;
-    }
-    .card ul {
-      padding-left: 18px;
-      margin-top: 8px;
-    }
-    .card li + li { margin-top: 6px; }
 
-    /* 경영방침 4항목 카드 */
-    .policy-head {
-      background: var(--primary);
-      color: #fff;
-      border-radius: 14px;
-      padding: 22px 26px;
-      margin-bottom: 20px;
-      text-align: center;
+    /* ESG 빠른 이동 스트립 */
+    .quick-strip {
+      max-width: 1180px;
+      margin: -34px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
     }
-    .policy-head h3 {
-      font-size: 1.28rem;
+    .quick-strip-inner {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.18s ease;
+    }
+    .quick-item:hover { background: var(--slate-50); }
+    .quick-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #eff6ff;
+      color: var(--blue-600);
+    }
+    .quick-icon.ethics { background: #eef2f6; color: var(--navy-800); }
+    .quick-icon.safety { background: #eff6ff; color: var(--blue-600); }
+    .quick-icon.env { background: var(--emerald-50); color: var(--emerald-700); }
+    .quick-item strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--slate-900);
       letter-spacing: -0.01em;
     }
-    .policy-head p {
-      font-size: 0.94rem;
-      opacity: 0.9;
-      margin-top: 6px;
+    .quick-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--slate-500);
     }
-    .policy-head.env {
-      background: #1b6e4b;
+
+    /* 공통 섹션 */
+    section.content-sec {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 84px 24px 0;
     }
-    .policy-head.ethics {
-      background: #163a5f;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 34px;
     }
-    .policy-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 24px 22px;
-      box-shadow: 0 2px 10px rgba(15, 61, 117, 0.04);
-    }
-    .policy-card.ethics {
-      border-top-color: #163a5f;
-    }
-    .policy-card.env {
-      border-top-color: #1b6e4b;
-    }
-    .policy-num {
+    .section-eyebrow {
       display: inline-block;
       font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--accent);
-      background: #eaf2fc;
-      padding: 3px 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue-600);
+      background: #eff6ff;
+      padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    .policy-card.ethics .policy-num {
-      color: #163a5f;
-      background: #e8eef5;
-    }
-    .policy-card.env .policy-num {
-      color: #1b6e4b;
-      background: #e8f5ee;
-    }
-    .policy-card h4 {
-      font-size: 1.08rem;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
-    .policy-card.env h4 {
-      color: #124d34;
-    }
-    .policy-card p {
-      color: #374151;
-      font-size: 0.94rem;
-      line-height: 1.65;
-    }
-
-    /* 안전보건 강조 박스 */
-    .safety-banner {
-      background: #eaf2fc;
-      border: 1px solid #c5dbf7;
-      border-radius: 14px;
-      padding: 32px 28px;
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-    .safety-banner h3 {
-      font-size: 1.35rem;
-      color: var(--primary-dark);
-      margin-bottom: 10px;
-    }
-    .safety-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 0.95rem;
-    }
-    .safety-list li::before {
-      content: "✓ ";
-      color: var(--accent);
+    .section-eyebrow.ethics { color: var(--navy-800); background: #e8eef5; }
+    .section-eyebrow.env { color: var(--emerald-700); background: var(--emerald-50); }
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
       font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--slate-900);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+    .section-head p {
+      color: var(--slate-500);
+      font-size: 0.98rem;
+      max-width: 480px;
+      word-break: keep-all;
     }
 
-    /* 회사 정보 테이블 */
-    .info-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+    /* 회사소개 벤토 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+    }
+    .about-feature {
+      background: linear-gradient(145deg, var(--navy-900), #123c6c);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .about-feature h3 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: -0.025em;
+      word-break: keep-all;
+    }
+    .about-feature p {
+      color: rgba(226, 232, 240, 0.88);
+      font-size: 0.96rem;
+      line-height: 1.72;
+      word-break: keep-all;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e0f2fe;
+    }
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 12px 26px;
+      box-shadow: var(--shadow-sm);
     }
     .info-row {
       display: grid;
-      grid-template-columns: 180px 1fr;
-      border-bottom: 1px solid var(--border);
+      grid-template-columns: 128px 1fr;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--slate-100);
+      align-items: center;
     }
     .info-row:last-child { border-bottom: none; }
     .info-label {
-      background: #f8fafc;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--primary-dark);
-      padding: 15px 20px;
-      font-size: 0.95rem;
+      color: var(--slate-500);
     }
     .info-val {
-      padding: 15px 20px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      word-break: keep-all;
+    }
+
+    /* 사업분야 카드 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .biz-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .biz-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #bfdbfe;
+    }
+    .biz-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      color: var(--blue-600);
+      display: grid;
+      place-items: center;
+    }
+    .biz-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+    }
+    .biz-card p {
+      color: var(--slate-500);
+      font-size: 0.93rem;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .biz-list {
+      list-style: none;
+      margin-top: 4px;
+      padding-top: 14px;
+      border-top: 1px solid var(--slate-100);
+      display: grid;
+      gap: 9px;
+    }
+    .biz-list li {
+      font-size: 0.92rem;
+      color: var(--slate-700);
+      padding-left: 20px;
+      position: relative;
+    }
+    .biz-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-500);
+    }
+
+    /* ESG 경영 공통 */
+    .policy-banner {
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      color: var(--white);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .policy-banner.ethics {
+      background: linear-gradient(135deg, #0f2947, #1e3a5f);
+    }
+    .policy-banner.safety {
+      background: linear-gradient(135deg, #0b2545, #1d4ed8);
+    }
+    .policy-banner.env {
+      background: linear-gradient(135deg, #0c593e, #158f65);
+    }
+    .policy-banner h3 {
+      font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+    .policy-banner p {
+      font-size: 0.93rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 4px;
+      word-break: keep-all;
+    }
+    .banner-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .policy-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .policy-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--blue-600);
+    }
+    .policy-card.ethics::before { background: var(--navy-800); }
+    .policy-card.env::before { background: var(--emerald-600); }
+    .policy-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .policy-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: #eff6ff;
+      color: var(--blue-600);
+    }
+    .policy-card.ethics .policy-num {
+      background: #e8eef5;
+      color: var(--navy-800);
+    }
+    .policy-card.env .policy-num {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+    }
+    .policy-card h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .policy-card.env h4 { color: #0c4d35; }
+    .policy-card p {
+      font-size: 0.94rem;
+      color: var(--slate-700);
+      line-height: 1.68;
+      word-break: keep-all;
+    }
+
+    /* 스마트 위험성평가 배너 */
+    .smart-safety {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .smart-safety h3 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .smart-safety p {
       font-size: 0.95rem;
-      color: var(--text);
+      color: var(--slate-700);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .check-list li {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    /* 문의 및 연락처 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .contact-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .contact-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--blue-600);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-bottom: 4px;
+    }
+    .contact-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      word-break: break-all;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .mini-btn:hover {
+      background: #eff6ff;
+      color: var(--blue-600);
+      border-color: #bfdbfe;
+    }
+    .mini-btn.solid {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--white);
+    }
+    .mini-btn.solid:hover {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: var(--white);
     }
 
     /* 푸터 */
     footer {
-      background: #111827;
-      color: #d1d5db;
-      text-align: center;
-      padding: 30px 20px;
+      margin-top: 96px;
+      background: var(--navy-950);
+      color: #cbd5e1;
+      padding: 46px 24px 40px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-brand strong {
+      color: var(--white);
+      font-size: 1.08rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
       font-size: 0.88rem;
     }
-    footer strong { color: #fff; }
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--sky-400); }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 26px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.82rem;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 300;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 모바일 하단 빠른 전화 바 */
+    .mobile-call-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 160;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--slate-200);
+      backdrop-filter: blur(12px);
+      gap: 10px;
+    }
+    .mobile-call-bar a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .mobile-call-bar .call-main {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+    .mobile-call-bar .call-sub {
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+
+    /* 스크롤 등장 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* 반응형 */
+    @media (max-width: 980px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+      .quick-strip-inner { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .smart-safety, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
     @media (max-width: 768px) {
-      .nav-wrap { flex-direction: column; align-items: flex-start; }
-      .safety-banner { grid-template-columns: 1fr; }
-      .info-row { grid-template-columns: 120px 1fr; }
-      .hero { padding: 64px 20px; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--slate-200);
+        padding: 16px 24px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        box-shadow: var(--shadow-md);
+      }
+      nav.open { display: flex; }
+      nav a { padding: 10px 4px; font-size: 1rem; }
+      nav a::after { display: none; }
+      .nav-cta { text-align: center; margin-top: 6px; }
+      .menu-toggle { display: inline-flex; }
+
+      .hero { padding: 56px 20px 76px; }
+      .hero-bento { grid-template-columns: 1fr; }
+      .bento-card.wide { grid-column: auto; flex-direction: column; align-items: flex-start; }
+      .quick-strip { margin-top: -26px; padding: 0 16px; }
+      .quick-strip-inner { grid-template-columns: 1fr 1fr; padding: 12px; gap: 6px; }
+      .quick-item { padding: 8px; gap: 8px; }
+      .quick-icon { width: 34px; height: 34px; }
+
+      section.content-sec { padding: 64px 18px 0; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .info-row { grid-template-columns: 104px 1fr; }
+      .policy-banner { padding: 22px 20px; }
+      .smart-safety { padding: 24px 20px; }
+      footer { margin-top: 72px; padding-bottom: 96px; }
+      .mobile-call-bar { display: flex; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <header>
+  <header id="siteHeader">
     <div class="nav-wrap">
-      <a href="#top" class="brand">유한회사 경보통신</a>
-      <nav>
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17L9 7L14 14L20 6" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="4" cy="17" r="2" fill="#fff"/>
+            <circle cx="20" cy="6" r="2" fill="#38bdf8"/>
+          </svg>
+        </span>
+        <span>
+          유한회사 경보통신
+          <span class="brand-sub">정보통신공사업 · OSP</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <nav id="mainNav">
         <a href="#about">회사소개</a>
         <a href="#business">사업분야</a>
         <a href="#ethics">윤리경영</a>
         <a href="#safety">안전경영</a>
         <a href="#environment">환경경영</a>
-        <a href="#contact">오시는 길·문의</a>
+        <a href="#contact" class="nav-cta">문의·연락처</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero" style="max-width:none;">
+    <!-- 히어로 -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="hero-inner">
-        <span class="hero-badge">정보통신공사업 · 선로(OSP) 전문</span>
-        <h1>안전과 품질로 연결하는<br />신뢰의 통신 인프라 파트너</h1>
-        <p>유한회사 경보통신은 정읍·고창을 비롯한 전북권 현장에서<br />정확한 시공과 철저한 안전보건관리로 최상의 정보통신 선로 서비스를 제공합니다.</p>
-        <div class="btn-group">
-          <a href="#business" class="btn btn-light">주요 사업분야 보기</a>
-          <!-- 추후 위험성평가 모바일 앱 주소가 생기면 href="#" 대신 URL을 넣으세요 -->
-          <a href="#safety" class="btn btn-outline">안전경영 방침 보기</a>
+        <div>
+          <span class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            정보통신공사업 · 선로(OSP) 전문
+          </span>
+          <h1>안전과 품질로 연결하는<br /><span class="highlight">신뢰의 통신 인프라</span> 파트너</h1>
+          <p class="hero-desc">
+            유한회사 경보통신은 정읍·고창을 비롯한 전북권 현장에서 정확한 시공과 철저한 안전보건관리로 최상의 정보통신 선로 서비스를 제공합니다.
+          </p>
+          <div class="btn-group">
+            <a href="#business" class="btn btn-primary">
+              주요 사업분야 보기
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#safety" class="btn btn-glass">안전경영 방침 보기</a>
+          </div>
+        </div>
+
+        <div class="hero-bento" aria-label="핵심 역량 요약">
+          <div class="bento-card wide">
+            <div>
+              <div class="bento-kicker">Safety First</div>
+              <div class="bento-title">중대재해 Zero 달성</div>
+              <div class="bento-desc">TBM과 위험성평가를 내실화한 실질적 안전보건 경영체제</div>
+            </div>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 9.7-8 11-4.6-1.3-8-6-8-11V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-kicker">Coverage</div>
+            <div class="bento-title">전북권 거점</div>
+            <div class="bento-desc">정읍현장 · 고창현장 중심 현장 밀착 대응</div>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-kicker">ESG</div>
+            <div class="bento-title">3대 경영방침</div>
+            <div class="bento-desc">윤리 · 안전 · 환경 원칙을 지키는 시공 문화</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="about">
-      <div class="section-title">
-        <h2>회사소개</h2>
+    <!-- 빠른 이동 스트립 -->
+    <div class="quick-strip reveal">
+      <div class="quick-strip-inner">
+        <a href="#business" class="quick-item">
+          <span class="quick-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-10 5 7 6-9"/><circle cx="4" cy="17" r="1.5"/></svg>
+          </span>
+          <div><strong>OSP 선로 구축</strong><span>광케이블·관로·맨홀</span></div>
+        </a>
+        <a href="#ethics" class="quick-item">
+          <span class="quick-icon ethics" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h14M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z"/></svg>
+          </span>
+          <div><strong>윤리경영</strong><span>법규·투명·신뢰·인권</span></div>
+        </a>
+        <a href="#safety" class="quick-item">
+          <span class="quick-icon safety" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 9.7-8 11-4.6-1.3-8-6-8-11V6l8-4z"/></svg>
+          </span>
+          <div><strong>안전경영</strong><span>중대재해 Zero 달성</span></div>
+        </a>
+        <a href="#environment" class="quick-item">
+          <span class="quick-icon env" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13C4 6 12 3 20 4c1 8-2 16-9 16z"/><path d="M4 20c3-4 7-7 11-9"/></svg>
+          </span>
+          <div><strong>환경경영</strong><span>준수·재활용·쾌적환경</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 회사소개 -->
+    <section id="about" class="content-sec reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">About Us</span>
+          <h2>회사소개</h2>
+        </div>
         <p>현장 중심의 기술력과 기본을 지키는 안전문화로 성장합니다.</p>
       </div>
-      <div class="info-box">
-        <div class="info-row">
-          <div class="info-label">상호</div>
-          <div class="info-val">유한회사 경보통신</div>
+
+      <div class="about-grid">
+        <div class="about-feature">
+          <div>
+            <h3>전북권 정보통신 선로의<br />안전하고 정확한 연결을 책임집니다.</h3>
+            <p style="margin-top: 14px;">
+              가공·지중 광케이블 구축부터 관로·맨홀 유지보수, 공종별 위험성평가까지 시공 전 과정에서 기본과 원칙을 철저히 지키며 신뢰받는 파트너가 되겠습니다.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">#정보통신공사업</span>
+            <span class="tag">#OSP선로전문</span>
+            <span class="tag">#정읍·고창거점</span>
+            <span class="tag">#중대재해Zero</span>
+          </div>
         </div>
-        <div class="info-row">
-          <div class="info-label">업종</div>
-          <div class="info-val">정보통신공사업 (외부선로 OSP 시공 및 유지보수)</div>
-        </div>
-        <div class="info-row">
-          <div class="info-label">주요 거점 현장</div>
-          <div class="info-val">전북권 (정읍현장, 고창현장 등)</div>
-        </div>
-        <div class="info-row">
-          <div class="info-label">경영 방침</div>
-          <div class="info-val">윤리경영 · 안전경영 · 환경경영 · 고객 신뢰 확보</div>
+
+        <div class="info-card">
+          <div class="info-row">
+            <div class="info-label">상호</div>
+            <div class="info-val">유한회사 경보통신</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">업종</div>
+            <div class="info-val">정보통신공사업 (외부선로 OSP 시공 및 유지보수)</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">주요 거점 현장</div>
+            <div class="info-val">전북권 (정읍현장, 고창현장 등)</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">경영 방침</div>
+            <div class="info-val">윤리경영 · 안전경영 · 환경경영 · 고객 신뢰 확보</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="business" style="padding-top: 20px;">
-      <div class="section-title">
-        <h2>주요 사업분야</h2>
+    <!-- 주요 사업분야 -->
+    <section id="business" class="content-sec reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Business</span>
+          <h2>주요 사업분야</h2>
+        </div>
         <p>정보통신 선로공사의 구축부터 점검·유지보수까지 일괄 수행합니다.</p>
       </div>
+
       <div class="grid-3">
-        <div class="card">
+        <article class="biz-card">
+          <div class="biz-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/><circle cx="5" cy="12" r="2"/></svg>
+          </div>
           <h3>광케이블·선로 구축 (OSP)</h3>
           <p>안정적인 초고속 통신망을 위한 외부 선로 시공을 수행합니다.</p>
-          <ul>
+          <ul class="biz-list">
             <li>가공·지중 광케이블 포설 및 접속</li>
             <li>전주·통신주 신설 및 이설 작업</li>
             <li>인입선로 및 가입자망 개통 공사</li>
           </ul>
-        </div>
-        <div class="card">
+        </article>
+
+        <article class="biz-card">
+          <div class="biz-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
           <h3>관로·맨홀 유지보수</h3>
           <p>통신 인프라의 내구성과 안전성을 높이는 유지보수 작업을 진행합니다.</p>
-          <ul>
+          <ul class="biz-list">
             <li>통신 관로·맨홀 점검 및 정비</li>
             <li>노후 선로 교체 및 장애 복구</li>
             <li>밀폐공간 안전수칙 준수 작업</li>
           </ul>
-        </div>
-        <div class="card">
+        </article>
+
+        <article class="biz-card">
+          <div class="biz-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
           <h3>현장 안전·품질 관리</h3>
           <p>법정 기준에 부합하는 체계적인 안전보건 및 품질관리를 운영합니다.</p>
-          <ul>
+          <ul class="biz-list">
             <li>공종별 위험성평가 및 일일 TBM</li>
             <li>중량물·고소·교통통제 작업 관리</li>
             <li>정기·특별 안전보건교육 이행</li>
           </ul>
-        </div>
+        </article>
       </div>
     </section>
 
-    <section id="ethics" style="padding-top: 20px;">
-      <div class="section-title">
-        <h2>윤리경영</h2>
+    <!-- 윤리경영 -->
+    <section id="ethics" class="content-sec reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow ethics">Ethics Management</span>
+          <h2>윤리경영</h2>
+        </div>
         <p>투명하고 공정한 원칙으로 고객과 사회의 신뢰를 지켜 나갑니다.</p>
       </div>
-      <div class="policy-head ethics">
-        <h3>경보통신 윤리경영 방침</h3>
-        <p>법과 원칙을 준수하고, 정직과 상생의 책임을 다합니다.</p>
+
+      <div class="policy-banner ethics">
+        <div>
+          <h3>경보통신 윤리경영 방침</h3>
+          <p>법과 원칙을 준수하고, 정직과 상생의 책임을 다합니다.</p>
+        </div>
+        <span class="banner-pill">Fairness &amp; Integrity</span>
       </div>
+
       <div class="grid-2">
         <div class="policy-card ethics">
           <span class="policy-num">첫째</span>
@@ -440,14 +1257,24 @@
       </div>
     </section>
 
-    <section id="safety" style="padding-top: 20px;">
-      <div class="section-title">
-        <h2>안전경영</h2>
+    <!-- 안전경영 -->
+    <section id="safety" class="content-sec reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Safety Management</span>
+          <h2>안전경영</h2>
+        </div>
         <p>유한회사 경보통신은 모든 작업에서 근로자의 생명과 안전을 최우선으로 합니다.</p>
       </div>
-      <div class="policy-head">
-        <h3>경보통신 경영방침 : 중대재해 Zero 달성</h3>
+
+      <div class="policy-banner safety">
+        <div>
+          <h3>경보통신 안전보건 경영방침 : 중대재해 Zero 달성</h3>
+          <p>모든 현장에서 실질적인 안전보건 경영체제를 실천합니다.</p>
+        </div>
+        <span class="banner-pill">Safety First</span>
       </div>
+
       <div class="grid-2">
         <div class="policy-card">
           <span class="policy-num">첫째</span>
@@ -470,29 +1297,41 @@
           <p>현장 근로자의 목소리에 귀 기울이는 의사소통 체계 강화.</p>
         </div>
       </div>
-      <div class="safety-banner">
+
+      <div class="smart-safety">
         <div>
           <h3>현장 중심 스마트 위험성평가</h3>
-          <p>작업 시작 전 공종별 위험요인을 사전에 파악하고 감소대책을 이행합니다. 모바일 기반 위험성평가 및 TBM 체크리스트를 통해 현장 작업자와 관리감독자가 실시간으로 안전을 확인합니다.</p>
+          <p>
+            작업 시작 전 공종별 위험요인을 사전에 파악하고 감소대책을 이행합니다. 모바일 기반 위험성평가 및 TBM 체크리스트를 통해 현장 작업자와 관리감독자가 실시간으로 안전을 확인합니다.
+          </p>
         </div>
-        <ul class="safety-list">
-          <li>전주·가공 작업 추락 방지 및 안전대 체결</li>
-          <li>맨홀 밀폐공간 가스농도 측정 및 감시인 배치</li>
-          <li>강연선 드럼·봉대 등 중량물 안전 하차</li>
-          <li>도로변 작업 신호수 배치 및 교통통제</li>
+        <ul class="check-list">
+          <li><span class="check-badge" aria-hidden="true">✓</span>전주·가공 작업 추락 방지 및 안전대 체결</li>
+          <li><span class="check-badge" aria-hidden="true">✓</span>맨홀 밀폐공간 가스농도 측정 및 감시인 배치</li>
+          <li><span class="check-badge" aria-hidden="true">✓</span>강연선 드럼·봉대 등 중량물 안전 하차</li>
+          <li><span class="check-badge" aria-hidden="true">✓</span>도로변 작업 신호수 배치 및 교통통제</li>
         </ul>
       </div>
     </section>
 
-    <section id="environment" style="padding-top: 20px;">
-      <div class="section-title">
-        <h2>환경경영</h2>
+    <!-- 환경경영 -->
+    <section id="environment" class="content-sec reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow env">Environment Management</span>
+          <h2>환경경영</h2>
+        </div>
         <p>지역 환경과 미래 세대를 생각하는 지속 가능한 통신 인프라를 구축합니다.</p>
       </div>
-      <div class="policy-head env">
-        <h3>경보통신 환경경영 방침</h3>
-        <p>시공 전 과정에서 환경 영향을 줄이고 친환경 현장 문화를 실천합니다.</p>
+
+      <div class="policy-banner env">
+        <div>
+          <h3>경보통신 환경경영 방침</h3>
+          <p>시공 전 과정에서 환경 영향을 줄이고 친환경 현장 문화를 실천합니다.</p>
+        </div>
+        <span class="banner-pill">Eco-Friendly Site</span>
       </div>
+
       <div class="grid-3">
         <div class="policy-card env">
           <span class="policy-num">1</span>
@@ -512,32 +1351,164 @@
       </div>
     </section>
 
-    <section id="contact" style="padding-top: 20px;">
-      <div class="section-title">
-        <h2>문의 및 연락처</h2>
-        <p>시공 문의 및 업무 연락은 아래 정보로 연락해 주세요.</p>
+    <!-- 문의 및 연락처 -->
+    <section id="contact" class="content-sec reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Contact</span>
+          <h2>오시는 길 · 문의</h2>
+        </div>
+        <p>시공 문의 및 업무 연락은 아래 정보로 편하게 연락해 주세요.</p>
       </div>
-      <div class="info-box">
-        <div class="info-row">
-          <div class="info-label">대표전화</div>
-          <div class="info-val">063-538-2000</div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-top">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">대표전화</div>
+              <div class="contact-value">063-538-2000</div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="tel:0635382000" class="mini-btn solid">전화 걸기</a>
+            <button type="button" class="mini-btn" data-copy="063-538-2000">번호 복사</button>
+          </div>
         </div>
-        <div class="info-row">
-          <div class="info-label">E-MAIL</div>
-          <div class="info-val">kyoungbo2000@naver.com</div>
+
+        <div class="contact-card">
+          <div class="contact-top">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">E-MAIL</div>
+              <div class="contact-value" style="font-size: 0.98rem;">kyoungbo2000@naver.com</div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:kyoungbo2000@naver.com" class="mini-btn solid">메일 보내기</a>
+            <button type="button" class="mini-btn" data-copy="kyoungbo2000@naver.com">이메일 복사</button>
+          </div>
         </div>
-        <div class="info-row">
-          <div class="info-label">본사 주소</div>
-          <div class="info-val">전북특별자치도 정읍시 서부로55</div>
+
+        <div class="contact-card">
+          <div class="contact-top">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">본사 주소</div>
+              <div class="contact-value" style="font-size: 0.98rem;">전북특별자치도 정읍시 서부로55</div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%95%EC%9D%8D%EC%8B%9C%20%EC%84%9C%EB%B6%80%EB%A1%9C%2055" target="_blank" rel="noopener noreferrer" class="mini-btn solid">지도 보기</a>
+            <button type="button" class="mini-btn" data-copy="전북특별자치도 정읍시 서부로55">주소 복사</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p><strong>유한회사 경보통신</strong> | 정보통신공사업</p>
-    <p style="margin-top: 6px; opacity: 0.75;">© 2026 유한회사 경보통신. All rights reserved.</p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>유한회사 경보통신</strong>
+        <p>정보통신공사업 (외부선로 OSP 시공 및 유지보수)<br />전북특별자치도 정읍시 서부로55 · TEL 063-538-2000</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">회사소개</a>
+        <a href="#business">사업분야</a>
+        <a href="#ethics">윤리경영</a>
+        <a href="#safety">안전경영</a>
+        <a href="#environment">환경경영</a>
+        <a href="#contact">문의·연락처</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 유한회사 경보통신. All rights reserved.</span>
+      <span>kyoungbo2000@naver.com</span>
+    </div>
   </footer>
 
+  <!-- 모바일 하단 빠른 연락 바 -->
+  <div class="mobile-call-bar" aria-label="빠른 연락">
+    <a href="tel:0635382000" class="call-main">📞 전화 문의</a>
+    <a href="mailto:kyoungbo2000@naver.com" class="call-sub">✉ 이메일</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 스크롤 진행 바 & 헤더 그림자
+    const progress = document.getElementById('scrollProgress');
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      progress.style.width = max > 0 ? (h.scrollTop / max) * 100 + '%' : '0%';
+      header.classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    // 모바일 메뉴 토글
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 스크롤 등장 애니메이션
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('visible'));
+    }
+
+    // 복사 버튼 + 토스트
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('복사되었어요: ' + text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('복사되었어요: ' + text);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
